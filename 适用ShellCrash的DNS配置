@@ -18,11 +18,29 @@ dns:
   fake-ip-filter:
     - RULE-SET,fakeip-filter,real-ip
     - RULE-SET,private,real-ip
-
     - RULE-SET,MCC_Proxy,fake-ip
     - RULE-SET,games,fake-ip
     - RULE-SET,ai,fake-ip
     - RULE-SET,proxy,fake-ip
     - RULE-SET,tld-proxy,fake-ip
-
     - MATCH,real-ip
+# 或者
+dns:
+  enable: true
+  listen: :1053
+  use-hosts: true
+  ipv6: true
+  proxy-server-nameserver:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+  nameserver:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+  nameserver-policy:
+    'rule-set:private': [system]
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.0/16
+  fake-ip-range6: fd00:1111::/32
+  fake-ip-filter-mode: whitelist
+  fake-ip-filter:
+    - rule-set:MCC_Proxy,games,ai,proxy,tld-proxy
