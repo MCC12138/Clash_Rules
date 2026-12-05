@@ -3,9 +3,9 @@ dns:
   listen: :1053
   use-hosts: true
   ipv6: true
-  proxy-server-nameserver:
-    - https://dns.alidns.com/dns-query
-    - https://doh.pub/dns-query
+  default-nameserver:
+    - tls://223.5.5.5
+    - tls://223.6.6.6
   nameserver:
     - https://dns.alidns.com/dns-query
     - https://doh.pub/dns-query
@@ -13,7 +13,7 @@ dns:
     'rule-set:private': [system]
   enhanced-mode: fake-ip
   fake-ip-range: 198.18.0.0/16
-  fake-ip-range6: fd00:1111::/32
+  #fake-ip-range6: fd00:1111::/32
   fake-ip-filter-mode: rule
   fake-ip-filter:
     - RULE-SET,fakeip-filter,real-ip
@@ -24,7 +24,9 @@ dns:
     - RULE-SET,proxy,fake-ip
     - RULE-SET,tld-proxy,fake-ip
     - MATCH,real-ip
+
 # 或者
+
 dns:
   enable: true
   listen: :1053
@@ -40,7 +42,7 @@ dns:
     'rule-set:private': [system]
   enhanced-mode: fake-ip
   fake-ip-range: 198.18.0.0/16
-  fake-ip-range6: fd00:1111::/32
+  #fake-ip-range6: fd00:1111::/32
   fake-ip-filter-mode: whitelist
   fake-ip-filter:
     - rule-set:MCC_Proxy,games,ai,proxy,tld-proxy
