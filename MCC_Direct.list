@@ -3,5 +3,3 @@ DOMAIN-SUFFIX,tailscale.com
 ## windows网络连接检测
 DOMAIN-SUFFIX,msftconnecttest.com,DIRECT
 DOMAIN-SUFFIX,msftncsi.com,DIRECT
-## NTM对时
-AND,((NETWORK,UDP),(DST-PORT,123)),DIRECT
